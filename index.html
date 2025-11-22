@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Premium Ad Reward System</title>
+
+  <!-- UPDATED MONETAG SDK WITH YOUR ZONE ID -->
+  <script src='//libtl.com/sdk.js' data-zone='10217649' data-sdk='show_10217649'></script>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #0d0d0d;
+      color: #fff;
+      text-align: center;
+    }
+
+    .container {
+      max-width: 600px;
+      margin: auto;
+      padding: 20px;
+    }
+
+    .btn {
+      padding: 12px 20px;
+      background: #1a73e8;
+      border: none;
+      color: #fff;
+      margin-top: 20px;
+      font-size: 18px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    .btn:hover {
+      background: #1457ad;
+    }
+
+    #stats {
+      background: #111;
+      padding: 15px;
+      border-radius: 10px;
+      margin-top: 20px;
+      border: 1px solid #333;
+    }
+
+    #notification {
+      background: #00c853;
+      padding: 10px;
+      margin-top: 15px;
+      display: none;
+      border-radius: 8px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="container">
+    <h2>Premium Ad Reward System</h2>
+
+    <div id="stats">
+      <p><b>Watched Ads:</b> <span id="adsCount">0</span></p>
+      <p><b>Points:</b> <span id="points">0.00</span></p>
+    </div>
+
+    <button class="btn" onclick="watchAd()">Watch Ad</button>
+
+    <div id="notification"></div>
+  </div>
+
+<script>
+  let watchedAdsCount = 0;
+  let earnedPoints = 0;
+
+  const POINTS_PER_AD = 0.50;
+  const ADS_FOR_BONUS = 10;
+
+  function updateUI() {
+    document.getElementById("adsCount").innerText = watchedAdsCount;
+    document.getElementById("points").innerText = earnedPoints.toFixed(2);
+  }
+
+  function showMessage(msg) {
+    const box = document.getElementById("notification");
+    box.innerText = msg;
+    box.style.display = "block";
+
+    setTimeout(() => {
+      box.style.display = "none";
+    }, 2500);
+  }
+
+  async function watchAd() {
+    if (typeof show_10217649 === "function") {
+      try {
+        await show_10217649();
+        rewardUser();
+      } catch (e) {
+        console.log("Ad failed, running fallback");
+        fallbackAd();
+      }
+    } else {
+      fallbackAd();
+    }
+  }
+
+  function rewardUser() {
+    watchedAdsCount++;
+    earnedPoints += POINTS_PER_AD;
+
+    if (watchedAdsCount % ADS_FOR_BONUS === 0) {
+      earnedPoints += 1.00;
+    }
+
+    updateUI();
+    showMessage("Ad watched! +0.50 points added.");
+  }
+
+  function fallbackAd() {
+    setTimeout(() => {
+      rewardUser();
+    }, 2000);
+  }
+</script>
+
+</body>
+</html>
